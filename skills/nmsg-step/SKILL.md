@@ -13,6 +13,6 @@ license: MIT
 
 `1 setup · 2 plan · 3 slice · 4 build · 5 asset · 6 polish · 7 qa · 8 ship`
 
-Read `.tools/nmsg-state.md`. Use `references/state.md` only if missing or incomplete. Load `references/run.md` and just `phases/NN-alias.md`.
+Read `.tools/nmsg-state.md`. Use `references/state.md` only if missing or incomplete. Load `references/run.md` and just `phases/NN-alias.md`. Route each domain of the work to external skills as `run.md` requires before using the phase checklist as a procedure.
 
 Verify `## Check`. Credit only verified scope. A skeleton or one slice cannot complete the whole stage. Suggest `nmsg-loop` after 3, summarize release results after 8, otherwise suggest `nmsg-step <next>`.

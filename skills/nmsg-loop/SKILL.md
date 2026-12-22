@@ -7,7 +7,7 @@ license: MIT
 
 # Run one cycle
 
-Resolve playbooks under `../nmsg-step/` without invoking the runner. If unavailable, skip missing playbooks and run these steps solo with built-in tools.
+Resolve playbooks under `../nmsg-step/` without invoking the runner. If unavailable, skip missing playbooks and run these steps solo. Even then, load the `SKILL.md` of every fitting external skill indexed under `.tools/skills/` and use built-ins only where none fits.
 
 ## Select
 
@@ -18,7 +18,7 @@ Require every `depends_on` ID to be `done`. Honor an eligible requested ID, else
 
 ## Execute
 
-Use `references/run.md` once. Default to one slice. For `parallel` use one disjoint batch. Keep status changes in memory. Skip start-of-cycle status writes. Exception: if a requested ID differs from the default pick, set `- Next: slice NN — <task>` in `.tools/nmsg-state.md` alongside the first work calls, not in a separate turn.
+Read `references/run.md` once and apply its external-skill rules to each domain: `04-build` index for implementation, `05-asset` for required assets, `07-qa` for checks. Default to one slice. For `parallel` use one disjoint batch. Keep status changes in memory. Skip start-of-cycle status writes. Exception: if a requested ID differs from the default pick, set `- Next: slice NN — <task>` in `.tools/nmsg-state.md` alongside the first work calls, not in a separate turn.
 
 - Only if `.tools/design/04_architecture.md` is absent, read `phases/04-build.md` and follow its first-architecture step. On failure, checkpoint and stop.
 - Read the selected `NN_*.md` and linked `## References` sections. If none links to `04_architecture.md`, read that file once, except for asset-only or tuning-only slices. Reuse it while unchanged in context. Implement only `## Goal & Scope` within module boundaries. Use placeholders and add a focused test or reproducible playtest for complex logic.
@@ -27,4 +27,4 @@ Use `references/run.md` once. Default to one slice. For `parallel` use one disjo
 
 ## Checkpoint once
 
-On exit, including interruption, batch all started slice files, `_index.md` and `.tools/nmsg-state.md` in one edit. Mark verified passes `done` with one line of evidence. Mark only unfinished or interrupted attempts `in_progress` with a resume point. Set `Next` to the same slice if unfinished, else to the next target. Report done/total, blockers and next target. Stop.
+On exit, including interruption, batch all started slice files, `_index.md` and `.tools/nmsg-state.md` in one edit. Mark verified passes `done` with one line of evidence. Mark only unfinished or interrupted attempts `in_progress` with a resume point. Set `Next` to the same slice if unfinished, else to the next target. Report done/total, blockers, next target, external skills applied, built-in work with the reason no skill fit, and load failures. Stop.

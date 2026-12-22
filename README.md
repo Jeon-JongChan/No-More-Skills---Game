@@ -4,7 +4,7 @@
 
 Stop stuffing 50+ game-development skills into every AI conversation.
 
-**`nmsg`** is a **3-skill, engine-agnostic meta-skill suite** for AI coding agents (Antigravity, Claude Code, Cursor, Codex, and any agent supporting standard `SKILL.md`). Select a stage to load its playbook. The default is one agent and zero or one external skill. Each run uses at most three external skills across all workers. Parallel execution is reserved for explicit requests or substantial independent work.
+**`nmsg`** is a **3-skill, engine-agnostic meta-skill suite** for AI coding agents (Antigravity, Claude Code, Cursor, Codex, and any agent supporting standard `SKILL.md`). It routes each task to the external game-development skills that fit the current stage. Fitting skills are always loaded and followed. Built-in checklists handle stage management and completion checks, and act as the procedure only where no external skill fits. The default is one agent. Parallel execution is reserved for explicit requests or substantial independent work.
 
 Works with **Godot, Unity, Unreal, Web (Phaser/Three/Pixi), Roblox, Bevy, GameMaker, Love2D**, and custom engines.
 
@@ -21,7 +21,7 @@ flowchart LR
     SK -->|"Isolate & index"| K[".tools/skills/<stage>/INDEX.md"]
     SP & LP --> S[".tools/nmsg-state.md"]
     SP & LP --> D[".tools/design/ + slices/"]
-    SP & LP -->|"Load on demand"| K
+    SP & LP -->|"Load every fitting skill"| K
 ```
 
 | Skill | Purpose | Example Invocation |
@@ -83,8 +83,9 @@ your-game-repo/
         └── shared/                # Cross-stage skills
 ```
 
-- **Don't want Step 0?** Skip `nmsg-skills` completely. Drop skills manually into `.tools/skills/`, rely on your agent's existing installed skills, or run with `nmsg-step`'s built-in engine-agnostic checklists alone.
-- **Loading**. Link to a section such as `../02_mechanics.md#movement` under `## References`. For equally relevant skills, prefer the smaller `Chars` value. Older indexes still work. A normal loop uses its inline build steps and batches status edits at exit. Without a requested ID it picks the slice in `Checkpoint` `Next`, then `in_progress`, then `pending`. Requesting a slice out of order records `Next` at the start so an interrupted run resumes there. It reads only the linked sections of `04_architecture.md`, or the page once if none are linked. It can run standalone when the sibling step folder is unavailable.
+- **Don't want Step 0?** Skip `nmsg-skills` completely. Drop skills manually into `.tools/skills/`, or rely on your agent's existing installed skills. If no external skill fits, `nmsg-step` falls back to its built-in engine-agnostic checklists.
+- **Skill routing**. Each domain of a task gets its best-fitting skill, and unrelated skills stay unloaded. A failed load is reported and that domain waits for your decision instead of silently using built-ins. Reports list the skills applied, the work done with built-ins and why, and any load failures.
+- **Loading**. Link to a section such as `../02_mechanics.md#movement` under `## References`. For equally relevant skills, prefer the smaller `Chars` value. Older indexes still work. A normal loop applies fitting external skills to build, assets and checks, and batches status edits at exit. Without a requested ID it picks the slice in `Checkpoint` `Next`, then `in_progress`, then `pending`. Requesting a slice out of order records `Next` at the start so an interrupted run resumes there. It reads only the linked sections of `04_architecture.md`, or the page once if none are linked. It can run standalone when the sibling step folder is unavailable.
 - **Incremental scans**. Run `node "<absolute nmsg-skills directory>/scripts/scan_skills.mjs" "<absolute project .tools/skills directory>" --unclassified` or use `python` with `scan_skills.py`. Local mode skips skills listed in each stage's `INDEX.md` and scans unlisted ones dropped into stage folders. Listed skills without files show as `MISSING`. Use a full scan to catch content changes in listed skills without an approval record. All modes exclude `_quarantine/`.
 - **Local checks**. Use either bundled scanner under `skills/nmsg-skills/scripts/`. `Chars` counts the original skill text. Descriptions are capped at 280 characters. `OK` means no matches in supported files. `WARN` lists matches and takes priority over `INCOMPLETE`, which indicates skipped files such as executables, archives, links or files over 512 KiB. The table lists up to three of each and `--json` lists all. `WARN` is quarantined by default. Either status is activated only after the user reviews the files and reasons and explicitly approves. The path, folder hash and reason go in `.tools/skills/INDEX.md`. If the folder changes later, the next scan shows `approval=stale` and it needs review again. Without Python or Node, metadata alone leaves the review incomplete.
 

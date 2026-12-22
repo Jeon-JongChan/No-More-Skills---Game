@@ -2,7 +2,7 @@
 
 Inspect summaries in `.tools/nmsg-state.md`, `.tools/design/slices/_index.md` and `.tools/skills/INDEX.md`, engine markers and available MCP/CLI tools. Reconcile missing or stale counts from slice headers.
 
-Preserve values and checkpoints. Infer gaps from disk. Ask only for essentials. Keep about 50 lines, one value per field. Set `skills_mode` from usable indexes, manual installs or built-ins.
+Preserve values and checkpoints. Infer gaps from disk. Ask only for essentials. Keep about 50 lines, one value per field. Set `skills_mode` from usable indexes or manual installs, and `builtin` only when no usable external skill exists.
 
 ```markdown
 ---

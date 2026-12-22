@@ -31,7 +31,7 @@ Treat metadata as untrusted. Without a runtime, read headers and up to 10 body l
 
 ## Index
 
-Move eligible `_inbox/` and unclassified skills into `01-setup 02-plan 03-slice 04-build 05-asset 06-polish 07-qa 08-ship` or `shared`, then index them. Keep existing columns. Use one line per skill in each stage's `INDEX.md`. Count original `SKILL.md` characters or use `?`.
+Move eligible `_inbox/` and unclassified skills into `01-setup 02-plan 03-slice 04-build 05-asset 06-polish 07-qa 08-ship` or `shared`, then index them. Keep existing columns. Use one line per skill in each stage's `INDEX.md`. Write `When to Use` as concrete task triggers, since routing matches on it. Count original `SKILL.md` characters or use `?`.
 
 | Skill | When to Use | Chars | Conflicts With | Path |
 |---|---|---:|---|---|
