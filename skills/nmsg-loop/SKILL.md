@@ -14,7 +14,7 @@ Resolve playbooks under `../nmsg-step/` without invoking the runner. If unavaila
 Read `.tools/nmsg-state.md` (use `references/state.md` only for gaps) and `.tools/design/slices/_index.md`. If slices are absent or need rescoping, stop and suggest `nmsg-step slice`.
 Verify candidates and dependencies against slice headers. Reconcile missing or stale indexes, stalls and completion from headers. If all are `done`, stop and suggest another milestone or `nmsg-step polish`.
 
-Require every `depends_on` ID to be `done`. Honor an eligible requested ID, else pick the first eligible of: the slice in `Checkpoint` `Next`, `in_progress` in ID order, `pending` in ID order. Ignore `Next` if it names no slice or that slice is `done` or blocked. Headers stay the source of truth for status. Report blocking IDs and stop on invalid references, cycles, a blocked request or no eligible work.
+Require every `depends_on` ID to be `done`. Honor an eligible requested ID, else pick the first eligible of: the slice in `Checkpoint` `Next`, `in_progress` in ID order, `pending` in ID order. Ignore `Next` if it names no slice or that slice is `done` or blocked. Report blocking IDs and stop on invalid references, cycles, a blocked request or no eligible work.
 
 ## Execute
 

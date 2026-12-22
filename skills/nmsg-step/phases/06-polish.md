@@ -9,7 +9,7 @@ Review applicable areas in a playable build.
 - `iap-f2p`: currency flows, fairness and duplicate purchase prevention.
 - Co-op or multiplayer: server validation, rate limits and abuse prevention.
 
-Merge findings as P0 blockers, P1 major feel/balance issues, P2 refinements. Apply approved changes only, including shared tables.
+Merge findings as P0 blockers, P1 major feel/balance issues, P2 refinements. Apply approved changes only.
 
 ## Check
 - Clear P0 softlocks, progression walls and exploits.
