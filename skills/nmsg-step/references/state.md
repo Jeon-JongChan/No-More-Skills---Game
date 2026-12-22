@@ -1,6 +1,6 @@
 # Check or bootstrap state
 
-Inspect summaries in `.tools/nmsg-state.md`, `.tools/design/slices/_index.md` and `.tools/skills/INDEX.md`, engine markers and available MCP/CLI tools. Reconcile missing or stale counts from slice headers. Note external `docs/` without merging.
+Inspect summaries in `.tools/nmsg-state.md`, `.tools/design/slices/_index.md` and `.tools/skills/INDEX.md`, engine markers and available MCP/CLI tools. Reconcile missing or stale counts from slice headers.
 
 Preserve values and checkpoints. Infer gaps from disk. Ask only for essentials. Keep about 50 lines, one value per field. Replace `skills_indexed` with `skills_mode` based on usable indexes, manual installs or built-ins.
 
@@ -30,4 +30,4 @@ skills_mode: indexed | manual | builtin
 - Next: <slice NN — task, or next command>
 ```
 
-For explicit execution, return directly to the caller. For status, include `help.md` on first use. On return, give up to 10 lines on profile, tools, skills, stage, slice counts, blockers, external docs and next command. Suggest `nmsg-skills local` for unclassified folders.
+For explicit execution, return directly to the caller. For status, include `help.md` on first use. On return, give up to 10 lines on profile, tools, skills, stage, slice counts, blockers and next command. Suggest `nmsg-skills local` for unclassified folders.
