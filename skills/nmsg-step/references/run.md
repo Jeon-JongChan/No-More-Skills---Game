@@ -23,6 +23,6 @@ Never:
 - Run solo by default. Keep stages 1-3 and initial scaffolding sequential. For requested parallelism or large independent work, use up to three host-permitted workers with disjoint writes, scoped inputs and no further delegation. Each worker loads the skills picked for its domains.
 - Only the coordinator merges and checkpoints once. Sync the slice index and `.tools/nmsg-state.md` (`Stages`, `current_step`, `Checkpoint`). Record failures and resume points without claiming completion.
 - Report results, blockers and next command briefly, plus:
-  - external skills loaded and applied
   - work done with built-ins and which indexes showed no fit
   - skills that failed to load and why
+  - final line: `Skills used: <active nmsg skill>, <exact names of external skills loaded and applied>` (omit external names if none)

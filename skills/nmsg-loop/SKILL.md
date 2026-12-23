@@ -27,4 +27,4 @@ Read `references/run.md` once and apply its external-skill rules to each domain:
 
 ## Checkpoint once
 
-On exit, including interruption, batch all started slice files, `_index.md` and `.tools/nmsg-state.md` in one edit. Mark verified passes `done` with one line of evidence. Mark only unfinished or interrupted attempts `in_progress` with a resume point. Set `Next` to the same slice if unfinished, else to the next target. Report done/total, blockers, next target, external skills applied, built-in work with the reason no skill fit, and load failures. Stop.
+On exit, including interruption, batch all started slice files, `_index.md` and `.tools/nmsg-state.md` in one edit. Mark verified passes `done` with one line of evidence. Mark only unfinished or interrupted attempts `in_progress` with a resume point. Set `Next` to the same slice if unfinished, else to the next target. Report done/total, blockers, next target, built-in work with the reason no skill fit, and load failures. End every reply (including early stops) with one line: `Skills used: nmsg-loop` plus the exact names of any external skills loaded and applied, comma-separated. Stop.

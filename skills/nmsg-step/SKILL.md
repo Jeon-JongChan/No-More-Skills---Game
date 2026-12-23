@@ -16,3 +16,5 @@ license: MIT
 Read `.tools/nmsg-state.md`. Use `references/state.md` only if missing or incomplete. Load `references/run.md` and just `phases/NN-alias.md`. Route each domain of the work to external skills as `run.md` requires before using the phase checklist as a procedure.
 
 Verify `## Check`. Credit only verified scope. A skeleton or one slice cannot complete the whole stage. Suggest `nmsg-loop` after 3, summarize release results after 8, otherwise suggest `nmsg-step <next>`.
+
+End every reply (including `help` and `state`) with one line: `Skills used: nmsg-step` plus the exact names of any external skills loaded and applied, comma-separated.

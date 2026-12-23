@@ -46,4 +46,4 @@ In `.tools/skills/INDEX.md` record engine, date, counts and source URLs, license
 | ./04-build/foo/SKILL.md | <32 hex> | <reviewed files and reason> |
 ```
 
-Repair missing state via `../nmsg-step/references/state.md` if needed. Set `skills_mode: indexed` when usable. Skip redundant scans. Report counts, holds, quarantine, gaps and next command.
+Repair missing state via `../nmsg-step/references/state.md` if needed. Set `skills_mode: indexed` when usable. Skip redundant scans. Report counts, holds, quarantine, gaps and next command. End every reply with one line: `Skills used: nmsg-skills`.
